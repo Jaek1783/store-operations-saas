@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Sidebar from "@/components/layouts/Sidebar";
 
 type Ping = {
   message: string;
@@ -37,7 +38,8 @@ export default function Home() {
   const connected = !loading && !error && data?.message === "pong";
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-gradient-to-b from-slate-50 to-slate-200 p-8 dark:from-slate-950 dark:to-slate-900">
+    <main className="ml-[200px] flex min-h-screen flex-col items-center justify-center gap-8 bg-gradient-to-b from-slate-50 to-slate-200 p-8 dark:from-slate-950 dark:to-slate-900">
+      <Sidebar />
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl dark:bg-slate-800">
         <h1 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">
           Laravel + Next.js
