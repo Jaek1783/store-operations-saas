@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Sidebar from "@/components/layouts/Sidebar";
 
 type Ping = {
   message: string;
@@ -10,7 +9,8 @@ type Ping = {
   time: string;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// 같은 도메인(wormsbro.store)에서 /api/* 로 Laravel에 연결
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export default function Home() {
   const [data, setData] = useState<Ping | null>(null);
@@ -38,8 +38,7 @@ export default function Home() {
   const connected = !loading && !error && data?.message === "pong";
 
   return (
-    <main className="ml-[200px] flex min-h-screen flex-col items-center justify-center gap-8 bg-gradient-to-b from-slate-50 to-slate-200 p-8 dark:from-slate-950 dark:to-slate-900">
-      <Sidebar />
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-gradient-to-b from-slate-50 to-slate-200 p-8 dark:from-slate-950 dark:to-slate-900">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl dark:bg-slate-800">
         <h1 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">
           Laravel + Next.js
